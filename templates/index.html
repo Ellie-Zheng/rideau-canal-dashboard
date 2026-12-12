@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!-- AI Disclosure: ChatGPT assisted with the dashboard markup and comments. -->
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Rideau Canal Skateway Monitoring</title>
+
+        <!-- README - Web Dashboard frontend: Flask serves CSS and JavaScript
+         from the static folder. defer waits for the page markup to load. -->
+        <link rel="stylesheet"
+            href="{{ url_for('static', filename='styles.css') }}">
+        <!-- README - Historical trends: load Chart.js before the dashboard script. -->
+        <script defer
+            src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+        <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+    </head>
+    <body>
+        <main class="dashboard">
+            <!-- README - Overall System Status: keep the overall badge beside
+             the title so it is visible before the individual readings. -->
+            <header class="dashboard-header">
+                <div>
+                    <h1>Rideau Canal Monitoring</h1>
+                    <p>Skateway conditions</p>
+                </div>
+                <div class="overall">
+                    <span>Overall:</span>
+                    <span id="overall-status" class="badge" aria-live="polite">
+                        Waiting for data
+                    </span>
+                </div>
+            </header>
+
+            <!-- README - Live display: the existing JavaScript fills in one
+             card for each of the three monitoring locations. -->
+            <section class="card-grid" id="location-cards"
+                aria-label="Monitoring locations"></section>
+
+            <!-- README - Historical trends: chart the last hour of average
+             ice thickness for all three locations on one set of axes. -->
+            <section class="trend-panel" aria-labelledby="trend-heading">
+                <h2 id="trend-heading">Historical Ice Thickness — Last Hour</h2>
+                <div class="chart-frame">
+                    <canvas id="ice-chart" role="img"
+                        aria-label="Average ice thickness by location over the last hour">
+                    </canvas>
+                </div>
+                <p id="trend-status" role="status"></p>
+            </section>
+
+            <!-- README - Auto-refresh: show when the page last checked for
+             data. Each card separately shows when its data window ended. -->
+            <footer class="dashboard-footer">
+                <span>Auto-refresh every 30 seconds</span>
+                <span id="refresh-status" role="status">Loading sensor
+                    data…</span>
+            </footer>
+        </main>
+    </body>
+</html>

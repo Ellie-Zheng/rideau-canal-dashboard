@@ -1,0 +1,208 @@
+/* AI Disclosure: ChatGPT assisted with the dashboard styles and comments. */
+
+/* README - Dashboard UI/UX: use a readable page width and keep the overall
+   system status visually grouped above the three monitoring locations. */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #eef4f8;
+    color: #162738;
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+}
+
+.dashboard {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.summary,
+.card {
+    padding: 1.25rem;
+    background: #fff;
+    border: 1px solid #ccd9e2;
+    border-radius: 0.75rem;
+}
+
+.summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+/* README - Three location cards: the grid shows cards side by side when
+   there is room and stacks them on smaller screens. */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+}
+
+h1,
+h2,
+h3 {
+    margin-top: 0;
+}
+
+.card dl {
+    margin-bottom: 0;
+}
+
+.card dt {
+    margin-top: 0.6rem;
+    color: #425569;
+}
+
+.card dd {
+    margin-left: 0;
+    font-weight: 600;
+}
+
+/* README - Safety status badges: each badge also displays a text label
+   so visitors can distinguish the states without relying on colour. */
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background: #e7edf2;
+    color: #263746;
+    font-weight: 700;
+}
+
+.badge[data-status="Safe"] {
+    background: #d9f2e3;
+    color: #174b30;
+}
+
+.badge[data-status="Caution"] {
+    background: #ffefbc;
+    color: #614600;
+}
+
+.badge[data-status="Unsafe"] {
+    background: #fbe0e1;
+    color: #7d1e28;
+}
+
+/* README - Dashboard UI/UX: place the overall status next to the title.
+   Allow it to wrap below the title when the screen is narrow. */
+.dashboard-header,
+.dashboard-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.dashboard-header {
+    margin-bottom: 1rem;
+}
+
+.dashboard-header h1,
+.dashboard-header p {
+    margin: 0;
+}
+
+.overall {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+}
+
+/* README - Three location cards: keep each metric label close to its
+   value so all three sites can be compared without much scrolling. */
+.card h3 {
+    margin-bottom: 0.25rem;
+}
+
+.card dt {
+    margin-top: 0.4rem;
+    font-size: 0.85rem;
+}
+
+.card dd {
+    line-height: 1.25;
+}
+
+/* README - Historical trend chart: give Chart.js a responsive container
+   with a defined height directly below the monitoring cards. */
+.trend-panel {
+    margin-top: 1rem;
+    padding: 1rem 1.25rem;
+    background: #fff;
+    border: 1px solid #ccd9e2;
+    border-radius: 0.75rem;
+}
+
+.trend-panel h2 {
+    margin-bottom: 0.75rem;
+    font-size: 1.15rem;
+}
+
+.chart-frame {
+    position: relative;
+    height: 15rem;
+}
+
+.trend-panel p:empty {
+    display: none;
+}
+
+/* README - Auto-refresh: put the interval and last check in the footer
+   so they stay visible without taking up space in the location cards. */
+.dashboard-footer {
+    margin-top: 0.75rem;
+    color: #425569;
+    font-size: 0.85rem;
+}
+
+/* README - Dashboard UI/UX: make average ice thickness the main reading
+   in each location card. It is the first label and value in the metric list. */
+.card > dl > dt:first-of-type {
+    margin-top: 0.85rem;
+    font-weight: 600;
+}
+
+.card > dl > dd:first-of-type {
+    margin-top: 0.15rem;
+    font-size: 2.25rem;
+    font-weight: 750;
+    line-height: 1.1;
+    color: #162738;
+}
+
+/* README - Dashboard readability: a thin line starts each remaining
+   metric group, keeping each label visually paired with its value. */
+.card > dl > dt:not(:first-of-type) {
+    margin-top: 0.55rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid #dbe5ec;
+}
+
+.card > dl > dd:not(:first-of-type) {
+    margin-top: 0.15rem;
+}
+
+/* README - Safety status indicators: match the colour of the main ice
+   thickness reading to the badge text in the same location card.
+   JavaScript updates data-status as new readings arrive, so the
+   number and badge always use the same safety state. */
+.card:has(> .badge[data-status="Safe"]) > dl > dd:first-of-type {
+    color: #174b30;
+}
+
+.card:has(> .badge[data-status="Caution"]) > dl > dd:first-of-type {
+    color: #614600;
+}
+
+.card:has(> .badge[data-status="Unsafe"]) > dl > dd:first-of-type {
+    color: #7d1e28;
+}
